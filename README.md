@@ -11,6 +11,7 @@ It's a small web page served from its own container, made for an Android photo f
 - **Filament to load:** what the next job is waiting for, with its color.
 - **Seen from across the room:** the screen turns green when a plate needs clearing and yellow when a printer needs help, with an optional chime.
 - **Each printer:** camera picture, progress, finish time, temperatures, loaded filament and the queue.
+- **Dark by default:** a button at the bottom switches this screen to light.
 - **Night mode:** dims, then goes nearly black. The first touch only wakes the screen.
 
 ## Before you start
@@ -59,7 +60,7 @@ npm run demo           # then open http://localhost:8080
 npm test
 ```
 
-`DEMO=paused npm start` shows a printer with a problem.
+`DEMO=paused npm start` shows a printer with a problem, and `DEMO=nocamera npm start` a setup without pictures.
 
 ## Security
 

@@ -10,12 +10,14 @@ html,body{height:100%}
 body{background:var(--bg);color:var(--fg);font-family:'Figtree',system-ui,sans-serif;display:flex;flex-direction:column;gap:.75rem;padding:.875rem 1rem;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden}
 header{display:flex;align-items:center;gap:1rem;flex:none}
 h1{font:800 2.25rem/1 var(--display);letter-spacing:-.02em}
-#sub{color:var(--muted);font-weight:500;margin-top:.3rem}
+/* The frame's app puts its Menu button in the bottom left corner: nothing goes under it. */
+footer{flex:none;display:flex;align-items:center;gap:.75rem;min-height:3rem;padding-left:5.5rem}
+#sub{flex:1;color:var(--muted);font-weight:500}
 #clock{margin-left:auto;font:700 2rem/1 var(--display);font-variant-numeric:tabular-nums}
 #demo{margin-left:auto;background:var(--line);color:var(--fg);border-radius:9rem;padding:.35rem .85rem;font-weight:600;font-size:.875rem}
 #problem{flex:none;background:var(--red);color:#fff;border-radius:.75rem;padding:.7rem 1rem;font-weight:600}
 
-#board{flex:1;min-height:0;display:grid;gap:.875rem;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(28rem,1fr);overflow-y:auto}
+#board{flex:1;min-height:0;display:grid;gap:.875rem;grid-template-columns:repeat(var(--cols,2),minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr);overflow-y:auto}
 .empty{grid-column:1/-1;align-self:center;text-align:center;color:var(--muted);font-size:1.25rem}
 
 /* The whole screen takes the color of the most pressing thing, and so does the printer it's about:
@@ -75,9 +77,50 @@ body.look #sub{color:#3c2c00}
 .hold.down::before{transform:scaleX(1);transition:transform .75s linear}
 .hold:disabled{opacity:.7}
 button:focus-visible{outline:.2rem solid var(--blue);outline-offset:.15rem}
-#chime{margin-left:auto;min-height:2.75rem;padding:0 1.1rem;border-radius:9rem;border:.125rem solid currentColor;background:none;color:inherit;font:600 1rem 'Figtree',sans-serif;cursor:pointer}
-#demo:not([hidden])+#chime{margin-left:0}
-#chime+#clock{margin-left:0}
+footer button{min-height:2.75rem;padding:0 1.1rem;border-radius:9rem;border:.125rem solid currentColor;background:none;color:inherit;font:600 1rem 'Figtree',sans-serif;cursor:pointer}
+#demo:not([hidden])+#clock{margin-left:0}
+
+/* No picture to show: the words and the button use the room. */
+.nopic .name{font-size:2.25rem}
+.nopic .big{font-size:5rem}
+.nopic .facts{gap:.7rem}
+.nopic .job,.nopic .time{font-size:1.75rem}
+.nopic .small{font-size:1.25rem}
+.nopic .slot{font-size:1.125rem}
+.nopic .slot .dot{width:1.75rem;height:1.75rem}
+.nopic .load b{font-size:1.75rem}
+.nopic .load span{font-size:1.25rem}
+.nopic .trouble{font-size:1.875rem}
+.nopic .next{font-size:1.375rem}
+.nopic .rate{margin-top:auto}
+.nopic .rate p{font-size:1.25rem}
+.nopic .rate button{min-height:4.5rem;padding:0 1.75rem;font-size:1.375rem}
+.nopic .hold{min-height:12rem;font-size:2.5rem}
+.nopic .hold small{font-size:1.375rem;margin-top:.75rem}
+.nopic .rate[hidden]+.hold{margin-top:auto}
+
+/* Dark: the color still says which printer, on its edge and its words, without lighting up the room. */
+.dark{--bg:#08090c;--panel:#14161b;--fg:#d3d7e0;--muted:#8f97a8;--line:#2a2e37;--blue:#6f97ff;--red:#ff8f86;color-scheme:dark}
+.dark .card{border:.25rem solid var(--panel)}
+.dark body.clear{background:#04110a;color:var(--fg)}
+.dark body.look{background:#120d02;color:var(--fg)}
+.dark body.clear #sub,.dark body.look #sub{color:var(--muted)}
+.dark .clear #headline,.dark .card.clear .big{color:#4fc987}
+.dark .look #headline,.dark .card.look .big{color:#e8b23a}
+.dark .card.clear{--c-muted:#93b8a4;--c-line:#24523b;background:#0a2417;border-color:#2c8a59;color:#dbe8e0}
+.dark .card.look{--c-muted:#bba871;--c-line:#4d3d12;background:#251c06;border-color:#a87c16;color:#ece3cc}
+.dark .look .bar i{background:#e8b23a}
+.dark .load{background:#0b0c10}
+.dark .load .dot,.dark .dot{border-color:#ffffff55}
+.dark .hold{background:#1b7446;color:#fff}
+.dark .hold small{color:#e2f2e9}
+.dark .hold::before{background:#0d4a2b}
+.dark .rate button[aria-pressed=true]{background:var(--fg);border-color:var(--fg);color:#14161b}
+.dark .clear .rate button[aria-pressed=true]{background:#93b8a4;border-color:#93b8a4;color:#0a2417}
+.dark .cam{background:#000;filter:brightness(.8)}
+.dark #problem{background:#5a1f1c}
+.dark #toast{background:#2f343f;color:#fff}
+.dark #toast.bad{background:#7a2a25}
 
 /* Night: dim lets touches through; dark takes the first touch, which only wakes the screen. */
 #night{position:fixed;inset:0;z-index:5;background:#000;color:#8b94a6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;text-align:center}

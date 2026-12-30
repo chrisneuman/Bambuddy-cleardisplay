@@ -84,8 +84,10 @@ function thumb(cls, text) {
 function makeCard(id) {
   const c = { id, name: el('span', 'name'), big: el('span', 'big'), cam: el('img', 'cam'), facts: el('div', 'facts'), bar: el('div', 'bar', el('i')), foot: el('div', 'foot'), busy: false, shot: 0, run: null };
   c.cam.alt = '';
-  c.cam.onerror = () => { c.cam.hidden = true; };
-  c.cam.onload = () => { c.cam.hidden = false; };
+  const picture = (on) => { c.cam.hidden = !on; c.root.classList.toggle('nopic', !on); };
+  c.cam.hidden = true; // until there is one
+  c.cam.onerror = () => picture(false);
+  c.cam.onload = () => picture(true);
   c.ask = el('p');
   c.good = thumb('up', 'Good');
   c.bad = thumb('down', 'Bad');
@@ -134,7 +136,8 @@ const rate = (c, verdict) => c.run && act(c, 'rate', { runId: c.run.runId, verdi
 
 function drawCard(c, p) {
   const off = !!c.busy || lost || !!data.problem;
-  c.root.className = `card ${p.state}${p.awaitingClear ? ' clear' : p.attention ? ' look' : ''}${lost || data.problem ? ' stale' : ''}`;
+  if (p.state === 'offline') c.cam.hidden = true;
+  c.root.className = `card ${p.state}${c.cam.hidden ? ' nopic' : ''}${p.awaitingClear ? ' clear' : p.attention ? ' look' : ''}${lost || data.problem ? ' stale' : ''}`;
   c.name.textContent = p.name;
   c.big.textContent = headline(p);
   c.facts.replaceChildren(...facts(p));
@@ -159,8 +162,7 @@ function drawCard(c, p) {
   const q = nextFor(p);
   c.label.replaceChildren(c.busy === 'clear-plate' ? 'Telling Bambuddy…' : 'Hold when the plate is clear',
     el('small', '', q ? `Next up: ${q.name}${q.minutes ? ` (${span(q.minutes)})` : ''}` : data.queueKnown ? 'Nothing is queued for this printer' : 'A queued job may start'));
-  if (p.state === 'offline') c.cam.hidden = true;
-  else if (!document.hidden && night() !== 'dark' && Date.now() - c.shot > CAMERA_MS) { c.shot = Date.now(); c.cam.src = `/api/camera/${p.id}?t=${c.shot}`; }
+  if (p.state !== 'offline' && !document.hidden && night() !== 'dark' && Date.now() - c.shot > CAMERA_MS) { c.shot = Date.now(); c.cam.src = `/api/camera/${p.id}?t=${c.shot}`; }
 }
 function draw() {
   if (!data) return;
@@ -254,6 +256,20 @@ function announce(list) {
   if (seen && chime && !night() && [...now].some((k) => !seen.has(k))) play();
   seen = now;
 }
+/* Dark unless this screen was set to light. */
+let light = false;
+try { light = localStorage.getItem('light') === '1'; } catch { /* storage may be off */ }
+function drawTheme() {
+  document.documentElement.className = light ? '' : 'dark';
+  $('theme').textContent = light ? 'Dark mode' : 'Light mode';
+}
+$('theme').onclick = () => {
+  light = !light;
+  try { localStorage.setItem('light', light ? '1' : '0'); } catch { /* lasts until reload */ }
+  drawTheme();
+};
+drawTheme();
+
 function drawChime() {
   $('chime').textContent = chime ? 'Chime on' : 'Chime off';
   $('chime').setAttribute('aria-pressed', chime);
@@ -271,6 +287,7 @@ tick();
 setInterval(tick, 5000);
 poll();
 setInterval(() => { if (!document.hidden) poll(); }, POLL_MS);
+window.addEventListener('resize', draw);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
 // A nightly reload keeps a browser that runs for weeks quick, and picks up updates.
 const reloadAt = new Date();

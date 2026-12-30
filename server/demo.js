@@ -1,4 +1,4 @@
-/* Two made-up printers, run through the same code as real ones. DEMO=paused shows a problem instead. */
+/* Two made-up printers, run through the same code as real ones. DEMO=paused shows a problem, DEMO=nocamera no pictures. */
 import { Problem } from './bambuddy.js';
 import { normalizePrinter, normalizeQueue } from './normalize.js';
 
@@ -54,6 +54,6 @@ export function createDemo(mode) {
       verdict = v;
       return true;
     },
-    camera: async (id) => (has(id) ? { type: 'image/svg+xml', body: Buffer.from(picture(id)) } : null),
+    camera: async (id) => (has(id) && mode !== 'nocamera' ? { type: 'image/svg+xml', body: Buffer.from(picture(id)) } : null),
   };
 }
