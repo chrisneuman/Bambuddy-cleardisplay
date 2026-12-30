@@ -1,0 +1,18 @@
+# Works with `docker compose up -d --build`, and as a Portainer stack pointed at this repo.
+# Set the variables in Portainer (or a .env file here). Never commit the API key.
+services:
+  printer-dashboard:
+    build: .
+    pull_policy: build          # rebuild from the repo on every redeploy
+    image: printer-dashboard:latest
+    container_name: printer-dashboard
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8098}:8080"
+    environment:
+      BAMBUDDY_URL: ${BAMBUDDY_URL:?Set BAMBUDDY_URL}
+      BAMBUDDY_API_KEY: ${BAMBUDDY_API_KEY:?Set BAMBUDDY_API_KEY}
+      NIGHT: ${NIGHT:-21:00,23:00,06:00}   # dim, nearly black, bright again; or off
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
