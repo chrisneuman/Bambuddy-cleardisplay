@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,13 +9,17 @@
 </head>
 <body>
 <header>
-  <div><h1 id="headline">Printers</h1><p id="sub"></p></div>
+  <h1 id="headline">Printers</h1>
   <span id="demo" hidden>Sample printers</span>
-  <button id="chime" type="button" aria-pressed="false">Chime off</button>
   <time id="clock"></time>
 </header>
 <p id="problem" role="alert" hidden></p>
 <main id="board"></main>
+<footer>
+  <p id="sub"></p>
+  <button id="theme" type="button">Light mode</button>
+  <button id="chime" type="button" aria-pressed="false">Chime off</button>
+</footer>
 <div id="toast" role="status"></div>
 <div id="night" hidden><time></time><p></p></div>
 <script src="app.js"></script>
